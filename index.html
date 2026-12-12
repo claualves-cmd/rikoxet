@@ -75,7 +75,7 @@ const LEVELS={
  dificil:{speed:650,reaction:.045,error:7,attack:.95,home:80,label:'DIFÍCIL'}
 };
 let level='normal',state='menu',last=0,serveTimer=0,shake=0,soundOn=true,audio=null,pausedFrom=null,serveDir=1;
-let playerScore=0,aiScore=0,aiTarget={x:W/2,y:90},aiThink=0,pointer=null;
+let playerScore=0,aiScore=0,aiTarget={x:W/2,y:90},aiThink=0,pointer=null,aiRetreat=0,stuckTimer=0,stuckX=W/2,stuckY=H/2;
 const puck={x:W/2,y:H/2,vx:0,vy:0,r:PUCK_R,trail:[]};
 const player={x:W/2,y:H-105,px:W/2,py:H-105,vx:0,vy:0,r:PAD_R,tx:W/2,ty:H-105};
 const ai={x:W/2,y:105,px:W/2,py:105,vx:0,vy:0,r:PAD_R};
@@ -108,7 +108,7 @@ function resetPositions(serveTo='player'){
  puck.x=W/2;puck.y=H/2;puck.vx=0;puck.vy=0;puck.trail.length=0;
  player.x=player.tx=W/2;player.y=player.ty=H-105;player.vx=player.vy=0;
  ai.x=W/2;ai.y=105;ai.vx=ai.vy=0;aiTarget={x:W/2,y:90};
- serveTimer=.75;state='serve';serveDir=serveTo==='player'?1:-1;
+ serveTimer=.75;state='serve';serveDir=serveTo==='player'?1:-1;aiRetreat=0;stuckTimer=0;stuckX=puck.x;stuckY=puck.y;
  setTimeout(()=>{if(state==='serve'){puck.vy=serveDir*260;puck.vx=(Math.random()*2-1)*90;state='playing'}},760);
 }
 function startGame(){ensureAudio();playerScore=aiScore=0;updateScore();overlay.classList.add('hidden');resetPositions('player');showToast('JOGA!',650);beep(660,.09,'triangle',.09)}
@@ -132,28 +132,72 @@ function movePaddle(p,x,y,dt){
  p.px=p.x;p.py=p.y;p.x=x;p.y=y;
  if(dt>0){p.vx=(p.x-p.px)/dt;p.vy=(p.y-p.py)/dt}
 }
+function clampPuckToTable(){
+ const inGoal=Math.abs(puck.x-W/2)<GOAL_W/2;
+ puck.x=clamp(puck.x,puck.r,W-puck.r);
+ if(!inGoal)puck.y=clamp(puck.y,puck.r,H-puck.r);
+ // nunca velocidade a empurrar contra a parede onde já está encostado
+ if(puck.x<=puck.r+.5&&puck.vx<0)puck.vx=Math.abs(puck.vx);
+ if(puck.x>=W-puck.r-.5&&puck.vx>0)puck.vx=-Math.abs(puck.vx);
+ if(!inGoal&&puck.y<=puck.r+.5&&puck.vy<0)puck.vy=Math.abs(puck.vy);
+ if(!inGoal&&puck.y>=H-puck.r-.5&&puck.vy>0)puck.vy=-Math.abs(puck.vy);
+ // a deslizar encostado à parede: empurrãozinho para dentro, não fica a raspar
+ if(puck.x<=puck.r+.5&&Math.abs(puck.vx)<70)puck.vx=110;
+ if(puck.x>=W-puck.r-.5&&Math.abs(puck.vx)<70)puck.vx=-110;
+ if(!inGoal&&puck.y<=puck.r+.5&&Math.abs(puck.vy)<70)puck.vy=110;
+ if(!inGoal&&puck.y>=H-puck.r-.5&&Math.abs(puck.vy)<70)puck.vy=-110;
+}
+function unstickPuck(reason){
+ // empurrão claro para o centro da mesa, longe do canto/parede
+ let dx=W/2-puck.x,dy=H/2-puck.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;
+ // nos cantos, garantir componente forte para dentro do campo
+ if(puck.x<90)dx=Math.max(dx,.55);if(puck.x>W-90)dx=Math.min(dx,-.55);
+ if(puck.y<90)dy=Math.max(dy,.65);if(puck.y>H-90)dy=Math.min(dy,-.65);
+ const n=Math.hypot(dx,dy);puck.vx=dx/n*430;puck.vy=dy/n*430;
+ puck.x=clamp(puck.x,puck.r+2,W-puck.r-2);
+ if(Math.abs(puck.x-W/2)>=GOAL_W/2)puck.y=clamp(puck.y,puck.r+2,H-puck.r-2);
+ stuckTimer=0;stuckX=puck.x;stuckY=puck.y;
+ if(puck.y<H/2)aiRetreat=Math.max(aiRetreat,.7);
+}
 function collidePaddle(p,isPlayer){
  const dx=puck.x-p.x,dy=puck.y-p.y,d=Math.hypot(dx,dy),min=puck.r+p.r;
- if(d===0||d>=min)return;
- const nx=dx/d,ny=dy/d;
+ if(d>=min)return;
+ let nx,ny;
+ if(d===0){nx=0;ny=isPlayer?-1:1}else{nx=dx/d;ny=dy/d}
  puck.x=p.x+nx*min;puck.y=p.y+ny*min;
+ clampPuckToTable();
+ // se a raquete prendeu o disco contra parede/canto, liberta já
+ const still=Math.hypot(puck.x-p.x,puck.y-p.y);
+ if(still<min-1){unstickPuck('pin');beep(620,.05,'triangle',.05);return}
  const rvx=puck.vx-p.vx,rvy=puck.vy-p.vy,dot=rvx*nx+rvy*ny;
  if(dot<0){puck.vx-=1.92*dot*nx;puck.vy-=1.92*dot*ny}
  puck.vx+=p.vx*.22;puck.vy+=p.vy*.22;
- const sp=Math.hypot(puck.vx,puck.vy),minSp=isPlayer?330:300,maxSp=1050;
- if(sp<minSp){puck.vx=puck.vx/(sp||1)*minSp;puck.vy=puck.vy/(sp||1)*minSp}
+ clampPuckToTable();
+ let sp=Math.hypot(puck.vx,puck.vy);const minSp=isPlayer?330:320,maxSp=1050;
+ if(sp<minSp){
+  if(sp<40){unstickPuck('slow');return}
+  puck.vx=puck.vx/sp*minSp;puck.vy=puck.vy/sp*minSp;clampPuckToTable();
+  sp=Math.hypot(puck.vx,puck.vy);
+  if(sp<minSp*.75){unstickPuck('wall');return}
+ }
  if(sp>maxSp){puck.vx*=maxSp/sp;puck.vy*=maxSp/sp}
  beep(isPlayer?520:430,.045,'triangle',.055);
 }
 function updateAI(dt){
- const cfg=LEVELS[level];aiThink-=dt;
+ const cfg=LEVELS[level];aiThink-=dt;aiRetreat=Math.max(0,aiRetreat-dt);
+ // disco num canto superior: IA recua para o centro e deixa-o sair, nunca o prensa
+ const puckTopCorner=puck.y<95&&(puck.x<95||puck.x>W-95);
+ if(puckTopCorner&&dist(ai,puck)<105)aiRetreat=Math.max(aiRetreat,.55);
  if(aiThink<=0){
   aiThink=cfg.reaction;
   const err=(Math.random()*2-1)*cfg.error;
-  if(puck.y<H*.52){
+  if(aiRetreat>0||puckTopCorner){
+   aiTarget.x=W/2;aiTarget.y=Math.max(cfg.home,105);
+  }else if(puck.y<H*.52){
    const lead=clamp((ai.y-puck.y)/Math.max(120,Math.abs(puck.vy)),0,.45);
-   aiTarget.x=clamp(puck.x+puck.vx*lead*.45+err,PAD_R,W-PAD_R);
-   aiTarget.y=clamp(puck.y-8,PAD_R,H/2-PAD_R-4);
+   const xMargin=puck.y<130?62:PAD_R;
+   aiTarget.x=clamp(puck.x+puck.vx*lead*.45+err,xMargin,W-xMargin);
+   aiTarget.y=clamp(puck.y-8,puck.y<130?58:PAD_R,H/2-PAD_R-4);
    if(Math.random()>cfg.attack)aiTarget.y=Math.min(aiTarget.y,cfg.home+45);
   }else{
    aiTarget.x=clamp(W/2+(puck.x-W/2)*.38+err*.4,PAD_R,W-PAD_R);
@@ -188,6 +232,15 @@ function physics(dt){
   if(puck.y<-puck.r*1.4){goal(true);return}
   if(puck.y>H+puck.r*1.4){goal(false);return}
  }
+ // vigilância anti-bloqueio: disco quase parado/preso >0,65s é libertado para o centro
+ stuckTimer+=dt;
+ const speedNow=Math.hypot(puck.vx,puck.vy);
+ if(stuckTimer>=.65){
+  const moved=Math.hypot(puck.x-stuckX,puck.y-stuckY);
+  if(moved<26||speedNow<150)unstickPuck('watchdog');
+  else{stuckTimer=0;stuckX=puck.x;stuckY=puck.y}
+ }
+ if(speedNow>0&&speedNow<170){puck.vx*=170/speedNow;puck.vy*=170/speedNow;clampPuckToTable()}
  puck.trail.unshift({x:puck.x,y:puck.y});
  if(puck.trail.length>18)puck.trail.pop();
 }
