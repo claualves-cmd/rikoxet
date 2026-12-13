@@ -12,27 +12,33 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#02040a;color:#e8f6ff;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
 body{background:radial-gradient(circle at 50% 0%,#12304a 0,#05070d 42%,#010208 100%)}
-#app{height:100dvh;display:flex;flex-direction:column;align-items:center;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
-header{width:min(100%,520px);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px 8px}
-.brand{letter-spacing:.34em;font-weight:800;font-size:15px;color:#dff8ff;text-shadow:0 0 14px #00d9ff}
+#app{height:100dvh;display:flex;flex-direction:column;align-items:center;padding:max(4px,env(safe-area-inset-top)) 4px max(4px,env(safe-area-inset-bottom))}
+header{width:min(100%,560px);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 4px}
+.brand{letter-spacing:.34em;font-weight:800;font-size:13px;color:#dff8ff;text-shadow:0 0 14px #00d9ff}
 .score{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
-.pill{min-width:44px;text-align:center;padding:5px 10px;border:1px solid #1e90b8;border-radius:999px;background:rgba(3,20,34,.72);box-shadow:0 0 16px rgba(0,217,255,.25);font-size:20px;font-weight:800}
+.pill{min-width:40px;text-align:center;padding:3px 9px;border:1px solid #1e90b8;border-radius:999px;background:rgba(3,20,34,.72);box-shadow:0 0 16px rgba(0,217,255,.25);font-size:17px;font-weight:800}
 .pill.red{border-color:#ff3355;box-shadow:0 0 16px rgba(255,51,85,.3)}
 .dash{color:#7ddcff}
-button{font:inherit;color:inherit;background:rgba(5,25,42,.85);border:1px solid #1e90b8;border-radius:999px;padding:8px 13px;cursor:pointer}
+button{font:inherit;color:inherit;background:rgba(5,25,42,.85);border:1px solid #1e90b8;border-radius:999px;padding:7px 12px;cursor:pointer}
 button:active{transform:scale(.97)}
-#stage{position:relative;flex:1;width:min(100%,520px);min-height:0;display:flex;align-items:center;justify-content:center}
-canvas{display:block;touch-action:none;border-radius:26px;box-shadow:0 0 0 1px rgba(0,217,255,.35),0 0 42px rgba(0,217,255,.18),0 24px 70px rgba(0,0,0,.65);background:#050b14}
-#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px}
-.card{width:min(92%,390px);text-align:center;padding:26px 22px;border:1px solid rgba(0,217,255,.55);border-radius:26px;background:linear-gradient(160deg,rgba(5,24,42,.94),rgba(3,7,18,.96));box-shadow:0 0 44px rgba(0,217,255,.22)}
+#stage{position:relative;flex:1;width:min(100%,560px);min-height:0;display:flex;align-items:center;justify-content:center}
+canvas{display:block;touch-action:none;border-radius:22px;box-shadow:0 0 0 1px rgba(0,217,255,.35),0 0 42px rgba(0,217,255,.18),0 24px 70px rgba(0,0,0,.65);background:#050b14}
+#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px}
+.card{width:min(94%,390px);max-height:100%;overflow-y:auto;text-align:center;padding:24px 22px;border:1px solid rgba(0,217,255,.55);border-radius:26px;background:linear-gradient(160deg,rgba(5,24,42,.94),rgba(3,7,18,.96));box-shadow:0 0 44px rgba(0,217,255,.22)}
 .card h1{margin:0;font-size:42px;letter-spacing:.18em;text-shadow:0 0 22px #00d9ff}
 .card p{color:#a9d8ea;line-height:1.45}
-.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 16px}
+.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 4px}
+.fields button{padding:11px 6px;font-weight:700;letter-spacing:.06em;font-size:13px}
+.fields button.selected{background:#063a55;border-color:#00e5ff;box-shadow:0 0 18px rgba(0,229,255,.45)}
+.menuLabel{margin:14px 0 0;font-size:11px;letter-spacing:.3em;color:#7ddcff}
+#fieldDesc{margin:6px 0 0;font-size:13px;color:#a9d8ea;min-height:18px}
 .levels button.selected{background:#063a55;border-color:#00e5ff;box-shadow:0 0 18px rgba(0,229,255,.45)}
 #play{width:100%;padding:15px;border:0;border-radius:16px;background:linear-gradient(90deg,#ff2348,#ff5a3c);font-weight:900;letter-spacing:.16em;font-size:18px;box-shadow:0 0 28px rgba(255,35,72,.45)}
 .small{font-size:12px;color:#7fa8bb}
 #toast{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:46px;font-weight:900;letter-spacing:.12em;text-shadow:0 0 28px #00e5ff;pointer-events:none;opacity:0;transition:opacity .18s}
-footer{width:min(100%,520px);display:flex;justify-content:space-between;align-items:center;padding:8px 2px 0;color:#8fc7dc;font-size:12px;letter-spacing:.12em}
+footer{width:min(100%,560px);display:flex;justify-content:space-between;align-items:center;padding:4px 4px 0;color:#8fc7dc;font-size:11px;letter-spacing:.12em}
+@media (max-height:500px){#overlay{position:fixed;inset:0;z-index:5;padding:8px}.card{padding:12px 18px;max-height:calc(100dvh - 16px)}.card h1{font-size:26px}.card p{margin:5px 0;font-size:13px;line-height:1.35}.menuLabel{margin-top:7px;font-size:10px}.fields{margin:6px 0 2px}.fields button{padding:7px 6px;font-size:12px}#fieldDesc{display:none}.levels{margin:6px 0 9px}.levels button{padding:6px}#play{padding:9px;font-size:16px}.small{display:none}#soundBtn{margin-top:8px;padding:5px 12px;font-size:13px}header{padding-bottom:2px}footer{display:none}}
 .hidden{display:none!important}
 </style>
 </head>
@@ -49,7 +55,16 @@ footer{width:min(100%,520px);display:flex;justify-content:space-between;align-it
 <section id="overlay">
 <div class="card">
 <h1>RIKOXET</h1>
-<p>Air hockey rápido. Arrasta a raquete vermelha, defende a baliza e marca primeiro aos <b>7</b>.</p>
+<p>Air hockey rápido. Arrasta com o dedo <b>ao lado</b> da raquete vermelha — ela segue o teu movimento sem ficar tapada. Marca primeiro aos <b>7</b>.</p>
+<p class="menuLabel">CAMPO</p>
+<div class="fields" role="group" aria-label="Campo">
+<button data-field="classico" class="selected">CLÁSSICO</button>
+<button data-field="obstaculos">OBSTÁCULOS</button>
+<button data-field="curvo">CURVO</button>
+<button data-field="baliza">BALIZA GRANDE</button>
+</div>
+<p id="fieldDesc">Mesa aberta, muito espaço livre.</p>
+<p class="menuLabel">NÍVEL DA IA</p>
 <div class="levels" role="group" aria-label="Nível da IA">
 <button data-level="facil">FÁCIL</button>
 <button data-level="normal" class="selected">NORMAL</button>
@@ -61,25 +76,40 @@ footer{width:min(100%,520px);display:flex;justify-content:space-between;align-it
 </div>
 </section>
 </main>
-<footer><span style="color:#ff7288">● TU</span><span>PRIMEIRO AOS 7</span><span style="color:#62c9ff">IA ●</span></footer>
+<footer><span style="color:#ff7288">● TU</span><span>PRIMEIRO AOS 7 · v5</span><span style="color:#62c9ff">IA ●</span></footer>
 </div>
 <script>
 'use strict';
-const W=400,H=700,GOAL_W=148,PUCK_R=17,PAD_R=34,WIN=7;
+// Campos: geometria parametrizável — obstáculos circulares {x,y,r} simétricos,
+// paredes laterais curvas (curve = quanto estreita junto às balizas) e largura da baliza.
+const FIELDS={
+ classico:{label:'CLÁSSICO',desc:'Mesa aberta, muito espaço livre.',goalW:118,curve:0,obstacles:[]},
+ obstaculos:{label:'OBSTÁCULOS',desc:'Quatro bumpers a desviar o disco. Usa-os a teu favor.',goalW:118,curve:0,
+  obstacles:[{x:105,y:280,r:20},{x:315,y:280,r:20},{x:105,y:560,r:20},{x:315,y:560,r:20}]},
+ curvo:{label:'CURVO',desc:'Paredes curvas: ressaltos vivos, sem cantos para prender.',goalW:118,curve:55,obstacles:[]},
+ baliza:{label:'BALIZA GRANDE',desc:'Baliza larga dos dois lados. Defesa a sério.',goalW:176,curve:0,obstacles:[],aiSpeed:1.1,aiHome:-14}
+};
+let FIELD=FIELDS.classico,fieldKey='classico';
+const W=420,H=840,PUCK_R=12,PAD_R=24,WIN=7;
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 const overlay=document.getElementById('overlay'),toast=document.getElementById('toast');
 const aiScoreEl=document.getElementById('aiScore'),playerScoreEl=document.getElementById('playerScore');
 const LEVELS={
- facil:{speed:330,reaction:.16,error:34,attack:.45,home:92,label:'FÁCIL'},
- normal:{speed:470,reaction:.09,error:18,attack:.72,home:86,label:'NORMAL'},
- dificil:{speed:650,reaction:.045,error:7,attack:.95,home:80,label:'DIFÍCIL'}
+ facil:{speed:360,reaction:.16,error:30,attack:.45,home:96,label:'FÁCIL'},
+ normal:{speed:510,reaction:.09,error:16,attack:.72,home:90,label:'NORMAL'},
+ dificil:{speed:700,reaction:.045,error:6,attack:.95,home:84,label:'DIFÍCIL'}
 };
 let level='normal',state='menu',last=0,serveTimer=0,shake=0,soundOn=true,audio=null,pausedFrom=null,serveDir=1;
-let playerScore=0,aiScore=0,aiTarget={x:W/2,y:90},aiThink=0,pointer=null,aiRetreat=0,stuckTimer=0,stuckX=W/2,stuckY=H/2;
+let playerScore=0,aiScore=0,aiTarget={x:W/2,y:96},aiThink=0,pointer=null,lastTouch=null,aiRetreat=0,stuckTimer=0,stuckX=W/2,stuckY=H/2;
 const puck={x:W/2,y:H/2,vx:0,vy:0,r:PUCK_R,trail:[]};
-const player={x:W/2,y:H-105,px:W/2,py:H-105,vx:0,vy:0,r:PAD_R,tx:W/2,ty:H-105};
-const ai={x:W/2,y:105,px:W/2,py:105,vx:0,vy:0,r:PAD_R};
+const player={x:W/2,y:H-110,px:W/2,py:H-110,vx:0,vy:0,r:PAD_R,tx:W/2,ty:H-110};
+const ai={x:W/2,y:110,px:W/2,py:110,vx:0,vy:0,r:PAD_R};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+// meia-largura útil à altura y (campo curvo estreita junto às balizas)
+function halfWidthAt(y){const t=clamp(y/H,0,1)*2-1;return W/2-6-FIELD.curve*t*t}
+function leftWallX(y){return FIELD.curve?W/2-halfWidthAt(y):0}
+function rightWallX(y){return FIELD.curve?W/2+halfWidthAt(y):W}
+function clampXForY(x,y,margin){return clamp(x,leftWallX(y)+margin,rightWallX(y)-margin)}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function resize(){
  const stage=document.getElementById('stage'),r=stage.getBoundingClientRect();
@@ -106,10 +136,10 @@ function beep(freq,dur=.06,type='sine',gain=.08){
 function showToast(text,ms=850){toast.textContent=text;toast.style.opacity=1;setTimeout(()=>toast.style.opacity=0,ms)}
 function resetPositions(serveTo='player'){
  puck.x=W/2;puck.y=H/2;puck.vx=0;puck.vy=0;puck.trail.length=0;
- player.x=player.tx=W/2;player.y=player.ty=H-105;player.vx=player.vy=0;
- ai.x=W/2;ai.y=105;ai.vx=ai.vy=0;aiTarget={x:W/2,y:90};
+ player.x=player.tx=W/2;player.y=player.ty=H-110;player.vx=player.vy=0;
+ ai.x=W/2;ai.y=110;ai.vx=ai.vy=0;aiTarget={x:W/2,y:96};
  serveTimer=.75;state='serve';serveDir=serveTo==='player'?1:-1;aiRetreat=0;stuckTimer=0;stuckX=puck.x;stuckY=puck.y;
- setTimeout(()=>{if(state==='serve'){puck.vy=serveDir*260;puck.vx=(Math.random()*2-1)*90;state='playing'}},760);
+ setTimeout(()=>{if(state==='serve'){puck.vy=serveDir*300;puck.vx=(Math.random()*2-1)*90;state='playing'}},760);
 }
 function startGame(){ensureAudio();playerScore=aiScore=0;updateScore();overlay.classList.add('hidden');resetPositions('player');showToast('JOGA!',650);beep(660,.09,'triangle',.09)}
 function updateScore(){playerScoreEl.textContent=playerScore;aiScoreEl.textContent=aiScore}
@@ -133,17 +163,18 @@ function movePaddle(p,x,y,dt){
  if(dt>0){p.vx=(p.x-p.px)/dt;p.vy=(p.y-p.py)/dt}
 }
 function clampPuckToTable(){
- const inGoal=Math.abs(puck.x-W/2)<GOAL_W/2;
- puck.x=clamp(puck.x,puck.r,W-puck.r);
+ const inGoal=Math.abs(puck.x-W/2)<FIELD.goalW/2;
+ puck.x=clampXForY(puck.x,puck.y,puck.r);
  if(!inGoal)puck.y=clamp(puck.y,puck.r,H-puck.r);
  // nunca velocidade a empurrar contra a parede onde já está encostado
- if(puck.x<=puck.r+.5&&puck.vx<0)puck.vx=Math.abs(puck.vx);
- if(puck.x>=W-puck.r-.5&&puck.vx>0)puck.vx=-Math.abs(puck.vx);
+ const lx=leftWallX(puck.y)+puck.r,rx=rightWallX(puck.y)-puck.r;
+ if(puck.x<=lx+.5&&puck.vx<0)puck.vx=Math.abs(puck.vx);
+ if(puck.x>=rx-.5&&puck.vx>0)puck.vx=-Math.abs(puck.vx);
  if(!inGoal&&puck.y<=puck.r+.5&&puck.vy<0)puck.vy=Math.abs(puck.vy);
  if(!inGoal&&puck.y>=H-puck.r-.5&&puck.vy>0)puck.vy=-Math.abs(puck.vy);
  // a deslizar encostado à parede: empurrãozinho para dentro, não fica a raspar
- if(puck.x<=puck.r+.5&&Math.abs(puck.vx)<70)puck.vx=110;
- if(puck.x>=W-puck.r-.5&&Math.abs(puck.vx)<70)puck.vx=-110;
+ if(puck.x<=lx+.5&&Math.abs(puck.vx)<70)puck.vx=110;
+ if(puck.x>=rx-.5&&Math.abs(puck.vx)<70)puck.vx=-110;
  if(!inGoal&&puck.y<=puck.r+.5&&Math.abs(puck.vy)<70)puck.vy=110;
  if(!inGoal&&puck.y>=H-puck.r-.5&&Math.abs(puck.vy)<70)puck.vy=-110;
 }
@@ -151,11 +182,15 @@ function unstickPuck(reason){
  // empurrão claro para o centro da mesa, longe do canto/parede
  let dx=W/2-puck.x,dy=H/2-puck.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;
  // nos cantos, garantir componente forte para dentro do campo
- if(puck.x<90)dx=Math.max(dx,.55);if(puck.x>W-90)dx=Math.min(dx,-.55);
- if(puck.y<90)dy=Math.max(dy,.65);if(puck.y>H-90)dy=Math.min(dy,-.65);
+ if(puck.x<80)dx=Math.max(dx,.55);if(puck.x>W-80)dx=Math.min(dx,-.55);
+ if(puck.y<80)dy=Math.max(dy,.65);if(puck.y>H-80)dy=Math.min(dy,-.65);
  const n=Math.hypot(dx,dy);puck.vx=dx/n*430;puck.vy=dy/n*430;
- puck.x=clamp(puck.x,puck.r+2,W-puck.r-2);
- if(Math.abs(puck.x-W/2)>=GOAL_W/2)puck.y=clamp(puck.y,puck.r+2,H-puck.r-2);
+ // encostado a parede/canto com uma raquete a prensar: reposicionar já fora do alcance dela,
+ // senão a colisão do frame seguinte volta a prender o disco atrás da raquete (cantos de baixo)
+ if(puck.x<80||puck.x>W-80||puck.y<80||puck.y>H-80){puck.x+=dx/n*85;puck.y+=dy/n*85}
+ puck.x=clampXForY(puck.x,puck.y,puck.r+2);
+ for(const o of FIELD.obstacles){const dx=puck.x-o.x,dy=puck.y-o.y,d=Math.hypot(dx,dy),min=puck.r+o.r+2;if(d>0&&d<min){puck.x=o.x+dx/d*min;puck.y=o.y+dy/d*min}}
+ if(Math.abs(puck.x-W/2)>=FIELD.goalW/2)puck.y=clamp(puck.y,puck.r+2,H-puck.r-2);
  stuckTimer=0;stuckX=puck.x;stuckY=puck.y;
  if(puck.y<H/2)aiRetreat=Math.max(aiRetreat,.7);
 }
@@ -173,7 +208,7 @@ function collidePaddle(p,isPlayer){
  if(dot<0){puck.vx-=1.92*dot*nx;puck.vy-=1.92*dot*ny}
  puck.vx+=p.vx*.22;puck.vy+=p.vy*.22;
  clampPuckToTable();
- let sp=Math.hypot(puck.vx,puck.vy);const minSp=isPlayer?330:320,maxSp=1050;
+ let sp=Math.hypot(puck.vx,puck.vy);const minSp=isPlayer?340:330,maxSp=1080;
  if(sp<minSp){
   if(sp<40){unstickPuck('slow');return}
   puck.vx=puck.vx/sp*minSp;puck.vy=puck.vy/sp*minSp;clampPuckToTable();
@@ -183,52 +218,96 @@ function collidePaddle(p,isPlayer){
  if(sp>maxSp){puck.vx*=maxSp/sp;puck.vy*=maxSp/sp}
  beep(isPlayer?520:430,.045,'triangle',.055);
 }
+function collideObstacles(){
+ for(const o of FIELD.obstacles){
+  const dx=puck.x-o.x,dy=puck.y-o.y,d=Math.hypot(dx,dy),min=puck.r+o.r;
+  if(d===0||d>=min)continue;
+  const nx=dx/d,ny=dy/d;puck.x=o.x+nx*min;puck.y=o.y+ny*min;
+  const dot=puck.vx*nx+puck.vy*ny;
+  if(dot<0){puck.vx-=2*dot*nx;puck.vy-=2*dot*ny;beep(560,.04,'square',.04)}
+ }
+}
+function collidePaddleObstacles(p){
+ for(const o of FIELD.obstacles){
+  const dx=p.x-o.x,dy=p.y-o.y,d=Math.hypot(dx,dy),min=p.r+o.r;
+  if(d>=min)continue;
+  if(d===0){p.y=o.y+min;continue}
+  p.x=o.x+dx/d*min;p.y=o.y+dy/d*min;
+ }
+}
 function updateAI(dt){
- const cfg=LEVELS[level];aiThink-=dt;aiRetreat=Math.max(0,aiRetreat-dt);
+ const base=LEVELS[level],cfg={...base,speed:base.speed*(FIELD.aiSpeed||1),home:base.home+(FIELD.aiHome||0)};aiThink-=dt;aiRetreat=Math.max(0,aiRetreat-dt);
  // disco num canto superior: IA recua para o centro e deixa-o sair, nunca o prensa
- const puckTopCorner=puck.y<95&&(puck.x<95||puck.x>W-95);
- if(puckTopCorner&&dist(ai,puck)<105)aiRetreat=Math.max(aiRetreat,.55);
+ const puckTopCorner=puck.y<80&&(puck.x<80||puck.x>W-80);
+ if(puckTopCorner&&dist(ai,puck)<90)aiRetreat=Math.max(aiRetreat,.55);
  if(aiThink<=0){
   aiThink=cfg.reaction;
   const err=(Math.random()*2-1)*cfg.error;
   if(aiRetreat>0||puckTopCorner){
-   aiTarget.x=W/2;aiTarget.y=Math.max(cfg.home,105);
+   aiTarget.x=W/2;aiTarget.y=Math.max(cfg.home,110);
   }else if(puck.y<H*.52){
    const lead=clamp((ai.y-puck.y)/Math.max(120,Math.abs(puck.vy)),0,.45);
-   const xMargin=puck.y<130?62:PAD_R;
+   const xMargin=puck.y<110?48:PAD_R;
    aiTarget.x=clamp(puck.x+puck.vx*lead*.45+err,xMargin,W-xMargin);
-   aiTarget.y=clamp(puck.y-8,puck.y<130?58:PAD_R,H/2-PAD_R-4);
+   aiTarget.y=clamp(puck.y-6,puck.y<110?44:PAD_R,H/2-PAD_R-4);
    if(Math.random()>cfg.attack)aiTarget.y=Math.min(aiTarget.y,cfg.home+45);
   }else{
    aiTarget.x=clamp(W/2+(puck.x-W/2)*.38+err*.4,PAD_R,W-PAD_R);
    aiTarget.y=cfg.home;
   }
+  aiTarget.x=clampXForY(aiTarget.x,aiTarget.y,PAD_R);
  }
- const dx=aiTarget.x-ai.x,dy=aiTarget.y-ai.y,d=Math.hypot(dx,dy),step=cfg.speed*dt;
+ // desvio: se um bumper está no caminho, aponta ao lado dele em vez de o atravessar/prender
+ let tx=aiTarget.x,ty=aiTarget.y;
+ for(const o of FIELD.obstacles){
+  const vx=tx-ai.x,vy=ty-ai.y,len2=vx*vx+vy*vy;if(!len2)continue;
+  const t=clamp(((o.x-ai.x)*vx+(o.y-ai.y)*vy)/len2,0,1);
+  const cx=ai.x+vx*t,cy=ai.y+vy*t;
+  if(Math.hypot(o.x-cx,o.y-cy)<o.r+PAD_R+8&&t>.05&&t<.95){
+   const side=(ai.x<o.x)?-1:1;
+   tx=o.x+side*(o.r+PAD_R+14);ty=o.y;
+  }
+ }
+ tx=clampXForY(tx,ty,PAD_R);
+ const dx=tx-ai.x,dy=ty-ai.y,d=Math.hypot(dx,dy),step=cfg.speed*dt;
  if(d>1)movePaddle(ai,ai.x+dx/d*Math.min(d,step),ai.y+dy/d*Math.min(d,step),dt);
  else movePaddle(ai,ai.x,ai.y,dt);
 }
 function physics(dt){
  // player follows pointer fast but with measurable velocity
- const follow=pointer?1:Math.min(1,dt*18);
+ const follow=1-Math.exp(-dt*30);
  movePaddle(player,player.x+(player.tx-player.x)*follow,player.y+(player.ty-player.y)*follow,dt);
  updateAI(dt);
+ for(const p of [player,ai]){collidePaddleObstacles(p);p.x=clampXForY(p.x,p.y,p.r)}
  if(state!=='playing')return;
  const steps=Math.max(1,Math.ceil(Math.hypot(puck.vx,puck.vy)*dt/8)),sdt=dt/steps;
  for(let i=0;i<steps;i++){
   puck.x+=puck.vx*sdt;puck.y+=puck.vy*sdt;
   puck.vx*=Math.pow(.995,sdt*60);puck.vy*=Math.pow(.995,sdt*60);
-  if(puck.x<puck.r){puck.x=puck.r;puck.vx=Math.abs(puck.vx)*.96;beep(300,.03,'sine',.035)}
-  if(puck.x>W-puck.r){puck.x=W-puck.r;puck.vx=-Math.abs(puck.vx)*.96;beep(300,.03,'sine',.035)}
-  const inGoal=Math.abs(puck.x-W/2)<GOAL_W/2;
+  if(FIELD.curve){
+   // ressalto na parede curva: normal a partir da inclinação da parede
+   const t=clamp(puck.y/H,0,1)*2-1,dhw=-FIELD.curve*4*t/H;
+   let xl=leftWallX(puck.y)+puck.r;
+   if(puck.x<xl){let nx=1,ny=dhw;const n=Math.hypot(nx,ny);nx/=n;ny/=n;
+    puck.x=xl;const dot=puck.vx*nx+puck.vy*ny;
+    if(dot<0){puck.vx-=1.96*dot*nx;puck.vy-=1.96*dot*ny}beep(300,.03,'sine',.035)}
+   let xr=rightWallX(puck.y)-puck.r;
+   if(puck.x>xr){let nx=-1,ny=dhw;const n=Math.hypot(nx,ny);nx/=n;ny/=n;
+    puck.x=xr;const dot=puck.vx*nx+puck.vy*ny;
+    if(dot<0){puck.vx-=1.96*dot*nx;puck.vy-=1.96*dot*ny}beep(300,.03,'sine',.035)}
+  }else{
+   if(puck.x<puck.r){puck.x=puck.r;puck.vx=Math.abs(puck.vx)*.96;beep(300,.03,'sine',.035)}
+   if(puck.x>W-puck.r){puck.x=W-puck.r;puck.vx=-Math.abs(puck.vx)*.96;beep(300,.03,'sine',.035)}
+  }
+  const inGoal=Math.abs(puck.x-W/2)<FIELD.goalW/2;
   if(puck.y<puck.r&&!inGoal){puck.y=puck.r;puck.vy=Math.abs(puck.vy)*.96;beep(300,.03,'sine',.035)}
   if(puck.y>H-puck.r&&!inGoal){puck.y=H-puck.r;puck.vy=-Math.abs(puck.vy)*.96;beep(300,.03,'sine',.035)}
   // goal posts
-  for(const post of [{x:W/2-GOAL_W/2,y:0},{x:W/2+GOAL_W/2,y:0},{x:W/2-GOAL_W/2,y:H},{x:W/2+GOAL_W/2,y:H}]){
+  for(const post of [{x:W/2-FIELD.goalW/2,y:0},{x:W/2+FIELD.goalW/2,y:0},{x:W/2-FIELD.goalW/2,y:H},{x:W/2+FIELD.goalW/2,y:H}]){
    const dx=puck.x-post.x,dy=puck.y-post.y,d=Math.hypot(dx,dy);
-   if(d>0&&d<puck.r+7){const nx=dx/d,ny=dy/d;puck.x=post.x+nx*(puck.r+7);puck.y=post.y+ny*(puck.r+7);const dot=puck.vx*nx+puck.vy*ny;if(dot<0){puck.vx-=2*dot*nx;puck.vy-=2*dot*ny}beep(740,.04,'square',.035)}
+   if(d>0&&d<puck.r+6){const nx=dx/d,ny=dy/d;puck.x=post.x+nx*(puck.r+6);puck.y=post.y+ny*(puck.r+6);const dot=puck.vx*nx+puck.vy*ny;if(dot<0){puck.vx-=2*dot*nx;puck.vy-=2*dot*ny}beep(740,.04,'square',.035)}
   }
-  collidePaddle(player,true);collidePaddle(ai,false);
+  collideObstacles();collidePaddle(player,true);collidePaddle(ai,false);
   if(puck.y<-puck.r*1.4){goal(true);return}
   if(puck.y>H+puck.r*1.4){goal(false);return}
  }
@@ -245,14 +324,21 @@ function physics(dt){
  if(puck.trail.length>18)puck.trail.pop();
 }
 function roundedRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+function fieldPath(){
+ ctx.beginPath();
+ if(!FIELD.curve){ctx.roundRect(6,6,W-12,H-12,24);return}
+ for(let y=0;y<=H;y+=20){const x=leftWallX(y)+3;y===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}
+ for(let y=H;y>=0;y-=20)ctx.lineTo(rightWallX(y)-3,y);
+ ctx.closePath();
+}
 function drawPaddle(p,color,glow){
  ctx.save();ctx.shadowColor=glow;ctx.shadowBlur=24;
- let g=ctx.createRadialGradient(p.x-10,p.y-12,4,p.x,p.y,p.r+8);
+ let g=ctx.createRadialGradient(p.x-7,p.y-8,3,p.x,p.y,p.r+6);
  g.addColorStop(0,'#fff');g.addColorStop(.25,color);g.addColorStop(1,'#16040a');
  ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();
  ctx.lineWidth=3;ctx.strokeStyle=glow;ctx.stroke();
- ctx.shadowBlur=12;ctx.fillStyle=color;ctx.beginPath();ctx.arc(p.x,p.y,15,0,7);ctx.fill();
- ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.arc(p.x-5,p.y-6,5,0,7);ctx.fill();
+ ctx.shadowBlur=12;ctx.fillStyle=color;ctx.beginPath();ctx.arc(p.x,p.y,10,0,7);ctx.fill();
+ ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.arc(p.x-4,p.y-4,3.5,0,7);ctx.fill();
  ctx.restore();
 }
 function draw(){
@@ -261,29 +347,32 @@ function draw(){
  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#071827');bg.addColorStop(.5,'#030914');bg.addColorStop(1,'#180711');
  ctx.fillStyle=bg;ctx.fillRect(-12,-12,W+24,H+24);
  // subtle tech lines/dots
+ ctx.save();fieldPath();ctx.clip();
  ctx.strokeStyle='rgba(0,190,255,.10)';ctx.lineWidth=1;
- for(let x=40;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
- for(let y=50;y<H;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ for(let x=42;x<W;x+=42){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+ for(let y=60;y<H;y+=60){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ ctx.restore();
  ctx.strokeStyle='rgba(0,229,255,.75)';ctx.lineWidth=3;ctx.shadowColor='#00d9ff';ctx.shadowBlur=14;
- roundedRect(7,7,W-14,H-14,28);ctx.stroke();ctx.shadowBlur=0;
+ fieldPath();ctx.stroke();ctx.shadowBlur=0;
  ctx.strokeStyle='rgba(125,220,255,.55)';ctx.lineWidth=2;
  ctx.beginPath();ctx.moveTo(10,H/2);ctx.lineTo(W-10,H/2);ctx.stroke();
- ctx.beginPath();ctx.arc(W/2,H/2,58,0,7);ctx.stroke();
- ctx.beginPath();ctx.arc(W/2,0,72,0,Math.PI);ctx.stroke();
- ctx.beginPath();ctx.arc(W/2,H,72,Math.PI,0);ctx.stroke();
+ ctx.beginPath();ctx.arc(W/2,H/2,54,0,7);ctx.stroke();
+ ctx.beginPath();ctx.arc(W/2,0,64,0,Math.PI);ctx.stroke();
+ ctx.beginPath();ctx.arc(W/2,H,64,Math.PI,0);ctx.stroke();
  // goals
  for(const top of [true,false]){
-  const y=top?0:H-28,color=top?'#00aaff':'#ff2348';
+  const y=top?0:H-24,color=top?'#00aaff':'#ff2348';
   ctx.save();ctx.shadowColor=color;ctx.shadowBlur=22;ctx.fillStyle='rgba(0,0,0,.72)';
-  roundedRect(W/2-GOAL_W/2,y,GOAL_W,28,10);ctx.fill();
+  roundedRect(W/2-FIELD.goalW/2,y,FIELD.goalW,24,9);ctx.fill();
   ctx.lineWidth=4;ctx.strokeStyle=color;ctx.stroke();ctx.restore();
  }
+ for(const o of FIELD.obstacles){ctx.save();ctx.shadowColor='#ffb020';ctx.shadowBlur=18;ctx.fillStyle='#2a1a05';ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,7);ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#ffb020';ctx.stroke();ctx.restore()}
  // trail
  puck.trail.forEach((t,i)=>{ctx.globalAlpha=.28*(1-i/puck.trail.length);ctx.fillStyle='#00e5ff';ctx.beginPath();ctx.arc(t.x,t.y,puck.r*(1-i/28),0,7);ctx.fill()});
  ctx.globalAlpha=1;
  drawPaddle(ai,'#0877ff','#00b7ff');drawPaddle(player,'#ff2348','#ff3355');
  ctx.save();ctx.shadowColor='#00e5ff';ctx.shadowBlur=30;
- const pg=ctx.createRadialGradient(puck.x-5,puck.y-6,2,puck.x,puck.y,puck.r+5);
+ const pg=ctx.createRadialGradient(puck.x-4,puck.y-4,1.5,puck.x,puck.y,puck.r+4);
  pg.addColorStop(0,'#fff');pg.addColorStop(.45,'#aef6ff');pg.addColorStop(1,'#0088cc');
  ctx.fillStyle=pg;ctx.beginPath();ctx.arc(puck.x,puck.y,puck.r,0,7);ctx.fill();
  ctx.lineWidth=2;ctx.strokeStyle='#dffcff';ctx.stroke();ctx.restore();
@@ -294,18 +383,63 @@ function frame(t){
  if(state==='playing'||state==='serve'||state==='goalwait')physics(dt);
  draw();requestAnimationFrame(frame);
 }
-function pointerPos(e){
+function pointerRaw(e){
  const r=canvas.getBoundingClientRect();
- return{x:clamp((e.clientX-r.left)/r.width*W,PAD_R,W-PAD_R),y:clamp((e.clientY-r.top)/r.height*H,H/2+PAD_R+4,H-PAD_R)};
+ return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};
 }
-canvas.addEventListener('pointerdown',e=>{ensureAudio();pointer=e.pointerId;canvas.setPointerCapture(pointer);const p=pointerPos(e);player.tx=p.x;player.ty=p.y});
-canvas.addEventListener('pointermove',e=>{if(pointer!==e.pointerId)return;const p=pointerPos(e);player.tx=p.x;player.ty=p.y});
-const endPointer=e=>{if(pointer===e.pointerId)pointer=null};
+function clampTarget(){
+ player.ty=clamp(player.ty,H/2+PAD_R+4,H-PAD_R);
+ player.tx=clampXForY(player.tx,player.ty,PAD_R);
+}
+canvas.addEventListener('pointerdown',e=>{
+ ensureAudio();if(pointer!==null)return;
+ pointer=e.pointerId;canvas.setPointerCapture(pointer);
+ const p=pointerRaw(e);
+ if(e.pointerType==='mouse'){player.tx=p.x;player.ty=p.y;clampTarget();lastTouch=null;return}
+ // toque: arrasto relativo — a raquete não salta para debaixo do dedo,
+ // segue o movimento mantendo o desfasamento, para ficar sempre visível
+ lastTouch=p;
+ const dx=player.x-p.x,dy=player.y-p.y,d=Math.hypot(dx,dy),MIN_OFF=68;
+ if(d<MIN_OFF){
+  // dedo em cima/perto da raquete: ela afasta-se suavemente para ficar descoberta
+  let ux=d>4?dx/d:0,uy=d>4?dy/d:-1;
+  if(uy>-.35){uy=-.35;const n=Math.hypot(ux,uy);ux/=n;uy/=n}
+  player.tx=p.x+ux*MIN_OFF;player.ty=p.y+uy*MIN_OFF;clampTarget();
+  // se o limite do campo a deixou outra vez debaixo do dedo, desvia para o lado livre
+  if(Math.hypot(player.tx-p.x,player.ty-p.y)<MIN_OFF*.75){
+   player.tx=p.x+(p.x<W/2?MIN_OFF:-MIN_OFF);player.ty=p.y-24;clampTarget();
+  }
+ }
+});
+canvas.addEventListener('pointermove',e=>{
+ if(pointer!==e.pointerId)return;
+ const p=pointerRaw(e);
+ if(e.pointerType==='mouse'||!lastTouch){player.tx=p.x;player.ty=p.y;clampTarget();return}
+ player.tx+=p.x-lastTouch.x;player.ty+=p.y-lastTouch.y;clampTarget();
+ lastTouch=p;
+});
+const endPointer=e=>{if(pointer===e.pointerId){pointer=null;lastTouch=null}};
 canvas.addEventListener('pointerup',endPointer);canvas.addEventListener('pointercancel',endPointer);
-document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=b.dataset.level;document.querySelectorAll('[data-level]').forEach(x=>x.classList.toggle('selected',x===b));beep(520,.05,'triangle',.05)});
+function savePrefs(){try{localStorage.setItem('rikoxet-prefs',JSON.stringify({field:fieldKey,level}))}catch(e){}}
+function applyField(key){
+ fieldKey=key;FIELD=FIELDS[key];
+ document.querySelectorAll('[data-field]').forEach(x=>x.classList.toggle('selected',x.dataset.field===key));
+ document.getElementById('fieldDesc').textContent=FIELD.desc;
+ puck.x=W/2;puck.y=H/2;puck.vx=puck.vy=0;puck.trail.length=0;
+ player.x=player.tx=W/2;player.y=player.ty=H-110;
+ ai.x=W/2;ai.y=110;aiTarget={x:W/2,y:96};
+ if(state!=='menu'){state='menu';document.getElementById('play').textContent='JOGAR'}
+ savePrefs();draw();
+}
+document.querySelectorAll('[data-field]').forEach(b=>b.onclick=()=>{applyField(b.dataset.field);beep(600,.05,'triangle',.05)});
+document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=b.dataset.level;document.querySelectorAll('[data-level]').forEach(x=>x.classList.toggle('selected',x===b));savePrefs();beep(520,.05,'triangle',.05)});
+try{const prefs=JSON.parse(localStorage.getItem('rikoxet-prefs')||'null');
+ if(prefs){if(FIELDS[prefs.field])applyField(prefs.field);
+  if(LEVELS[prefs.level]){level=prefs.level;document.querySelectorAll('[data-level]').forEach(x=>x.classList.toggle('selected',x.dataset.level===level))}}
+}catch(e){}
 function resumeGame(){
  overlay.classList.add('hidden');
- if(pausedFrom==='serve'){state='serve';setTimeout(()=>{if(state==='serve'){puck.vy=serveDir*260;puck.vx=(Math.random()*2-1)*90;state='playing'}},500)}
+ if(pausedFrom==='serve'){state='serve';setTimeout(()=>{if(state==='serve'){puck.vy=serveDir*300;puck.vx=(Math.random()*2-1)*90;state='playing'}},500)}
  else state='playing';
  pausedFrom=null;
 }
